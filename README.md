@@ -1,2 +1,20 @@
-# Career-mentor-AI
-Career Mentor AI is an online platform that uses artificial intelligence to help people choose the right profession. It analyzes skills, interests, and goals, then suggests careers in IT, creative, business, science, and more. It offers learning plans, motivation, and guidance — like having a personal 24/7 career coach.
+
+
+Бұл онлайн көмекші, қызығушылық пен қабілеттерге сүйеніп, ең сәйкес мамандықтарды ұсынады.
+
+Мақсаты:
+ - Жастар мен мамандық таңдауда қиналып жүрген адамдарға дұрыс бағыт беру.
+
+Қалай жұмыс істейді:
+ 1. Сайтқа кіру
+ 2. Сұрақтарға жауап беру (қызығушылықтар, қабілеттер, жұмыс стилі)
+ 3. Жүйе ұсыныстар береді
+
+Функциялары:
+ - IT, шығармашылық, бизнес, ғылым, әлеуметтік бағыттар
+
+Кімге арналған:
+ - Мектеп оқушылары, студенттер, мамандық ауыстырғысы келетіндер, даму жолын іздеп жүргендер
+
+Технологиялар:
+ - HTML5, CSS3, JavaScript
