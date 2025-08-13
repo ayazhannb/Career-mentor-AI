@@ -1,535 +1,680 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Career Mentor AI — Standalone HTML</title>
-  <style>
-    :root{
-      --bg:#0f172a;--panel:#0b1220;--card:#111827;--text:#e5e7eb;--muted:#9ca3af;--accent:#22d3ee;--ok:#22c55e;--warn:#f59e0b
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#0b1220);color:var(--text)}
-    .wrap{max-width:1100px;margin:0 auto;padding:24px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-    nav a{color:var(--muted);text-decoration:none;margin:0 8px;font-size:14px}
-    nav a:hover{color:#fff}
-    .hero{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:24px;border-radius:18px}
-    .pill{display:inline-block;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:#bff5fb;padding:6px 12px;border-radius:999px;font-size:12px;margin-bottom:10px}
-    h1{font-size:32px;margin:6px 0 8px}
-    .lead{color:var(--muted)}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
-    @media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px}
-    .card h3{margin:0 0 10px}
-    input[type=text],select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0e1525;color:var(--text);outline:none}
-    button{padding:10px 14px;border:none;border-radius:12px;background:var(--accent);color:#001017;font-weight:600;cursor:pointer}
-    button.ghost{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--text)}
-    .row{display:flex;gap:10px;flex-wrap:wrap}
-    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.35);color:#d0fbff;font-size:12px;margin:4px 6px 0 0}
-    .ok{color:var(--ok)} .warn{color:var(--warn)}
-    .list li{margin:6px 0}
-    .muted{color:var(--muted)}
-    .hr{height:1px;background:rgba(255,255,255,.08);margin:12px 0}
-    .small{font-size:12px}
-    .chat{background:#0e1525;border-radius:12px;padding:12px;height:220px;overflow:auto;border:1px solid rgba(255,255,255,.08)}
-    .bubble{padding:8px 10px;border-radius:12px;margin:6px 0;max-width:85%}
-    .me{background:#14324a;margin-left:auto}
-    .bot{background:#1a2235}
-    .checklist label{display:flex;align-items:center;gap:8px;margin:6px 0}
-    footer{color:var(--muted);text-align:center;margin:24px 0 8px;font-size:12px}
-    .badge{font-size:11px;padding:4px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.15);display:inline-block}
-    .section-title{display:flex;align-items:center;gap:8px}
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Career Mentor AI — Қазақша демо</title>
+<style>
+  :root{
+    --bg1:#e6fff7; --bg2:#e8f8ff; --pri:#16a085; --pri2:#1abc9c; --blue:#18a0fb; --txt:#063b3b; --muted:#2f6f6b;
+    --card:#ffffff; --line:#b9ece3; --warn:#f39c12; --ok:#27ae60; --rose:#e74c3c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;
+       background:linear-gradient(135deg,var(--bg1),var(--bg2));
+       color:var(--txt)}
+  .wrap{max-width:1200px;margin:0 auto;padding:18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--pri))}
+  nav{display:flex;flex-wrap:wrap;gap:10px}
+  nav a{padding:8px 10px;border-radius:999px;background:#dff9f3;color:#066;
+        text-decoration:none;border:1px solid #bfeee4;font-size:13px}
+  nav a:hover{background:#c9f2ea}
+  .hero{background:linear-gradient(135deg,#cffff2,#d9f2ff);
+        border:1px solid #c1efe6;border-radius:18px;padding:18px}
+  h1{margin:4px 0 6px;font-size:28px}
+  .lead{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  @media(min-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{margin:0 0 8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:10px;border-radius:10px;border:1px solid #bdebe1;background:#fff;color:#064;
+  }
+  textarea{min-height:90px}
+  button{padding:10px 14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--pri2));
+         color:#fff;font-weight:700;cursor:pointer}
+  button.ghost{background:#effcf9;color:#066;border:1px solid #bfeee4}
+  .pill{display:inline-block;background:#e6fbff;border:1px solid #bfe7fb;color:#067;
+        padding:6px 10px;border-radius:999px;font-size:12px;margin-right:6px}
+  .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#e9fff7;border:1px solid #bfeee4;color:#066;font-size:12px;margin:2px}
+  .hr{height:1px;background:#d8f6ef;margin:12px 0}
+  .muted{color:var(--muted)} .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--rose)}
+  ul.clean{margin:8px 0 0 18px}
+  .chat{background:#f6fffd;border:1px solid #c9f4ea;border-radius:12px;padding:10px;height:220px;overflow:auto}
+  .bubble{max-width:85%;padding:8px 10px;border-radius:12px;margin:6px 0}
+  .me{background:#d9f2ff;margin-left:auto}
+  .bot{background:#e9fff7}
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eefcff;border:1px solid #cdefff;border-radius:6px;padding:2px 6px}
+  .chip{display:inline-flex;gap:6px;align-items:center;border:1px dashed #9fe5d7;padding:6px 10px;border-radius:999px;background:#f5fffd}
+  .small{font-size:12px}
+  details{border:1px solid #cfeeed;border-radius:12px;background:#fbfffe}
+  summary{cursor:pointer;padding:10px 12px}
+  footer{margin:18px 0 8px;text-align:center;color:#2e6d69;font-size:12px}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:10px;height:10px;background:var(--accent);border-radius:50%"></div>
-        <strong>Career Mentor AI</strong>
-      </div>
-      <nav>
-        <a href="#chat">Chat</a>
-        <a href="#test">Test</a>
-        <a href="#gap">Skills Gap</a>
-        <a href="#plan">Learning Plan</a>
-        <a href="#progress">Progress</a>
-        <a href="#resources">Resources</a>
-      </nav>
-    </header>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="dot"></div><strong>Career Mentor AI</strong></div>
+    <nav aria-label="sections">
+      <a href="#explorer">Профориентатор</a>
+      <a href="#test">Тест</a>
+      <a href="#chat">Чат</a>
+      <a href="#gap">Skills Gap</a>
+      <a href="#plan">Оқу жоспары</a>
+      <a href="#insights">Нарық</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#network">Менторлар</a>
+      <a href="#interview">Интервью</a>
+      <a href="#progress">Прогресс</a>
+      <a href="#resources">Ресурстар</a>
+    </nav>
+    <div class="row">
+      <div class="pill">Тек қазақша</div>
+    </div>
+  </header>
 
-    <section class="hero">
-      <span class="pill">Standalone HTML (no backend)</span>
-      <h1>Find Your Path — Multi-Industry (IT · Creative · Business · Science · Humanities)</h1>
-      <p class="lead">Таза HTML/CSS/JS. Қызығушылық тесті, чат-кеңес, skill gap, жеке оқу жоспары, күндік челлендж және прогресс трекер — барлығы браузерде.</p>
-      <div class="row" style="margin-top:8px">
-        <span class="tag">Client-only</span>
-        <span class="tag">LocalStorage</span>
-        <span class="tag">Creative fields included</span>
-      </div>
-    </section>
+  <section class="hero">
+    <span class="pill">Браузерде жұмыс істейтін демо</span>
+    <h1>Өз жолыңды тап — Көпсалалы карьера менторы</h1>
+    <p class="lead">
+      Профориентатор, тест, чат, дағдыларды салыстыру, оқу жоспары, жалақы/трендтер (демо), портфолио, менторлар тізімі,
+      интервьюге дайындық, күндік челлендж және прогресс трекер — барлығы бір бетте.
+    </p>
+    <div class="row" style="margin-top:6px">
+      <span class="tag">Көк-жасыл тақырып</span>
+      <span class="tag">Қазақша интерфейс</span>
+      <span class="tag">LocalStorage</span>
+    </div>
+  </section>
 
-    <div class="grid" id="chat">
-      <!-- Chat -->
-      <div class="card">
-        <div class="section-title">
-          <h3>Mini-Chat Mentor</h3><span class="badge">rule-based</span>
-        </div>
-        <div id="chatBox" class="chat" aria-live="polite"></div>
+  <!-- Career Explorer -->
+  <section class="card" id="explorer" style="margin-top:14px">
+    <h3>Career Explorer (қызығушылық → ұсыныс)</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Не ұнайды?</label>
+        <select id="exp_enjoy">
+          <option value="creative">Дизайн / Өнер / Музыка</option>
+          <option value="it">Бағдарламалау / Деректер</option>
+          <option value="business">Маркетинг / Бизнес</option>
+          <option value="science">Ғылым / Зерттеу</option>
+          <option value="humanities">Оқыту / Жазушылық</option>
+        </select>
+      </div>
+      <div>
+        <label class="small muted">Мықты жағың</label>
+        <select id="exp_strength">
+          <option value="aesthetics">Эстетика және әңгімелеу</option>
+          <option value="analysis">Талдау қабілеті</option>
+          <option value="communication">Коммуникация және көшбасшылық</option>
+          <option value="experiments">Эксперименттер мен қызығушылық</option>
+          <option value="empathy">Эмпатия және оқу-оқыту</option>
+        </select>
+      </div>
+      <div>
+        <label class="small muted">Жұмыс стилі</label>
+        <select id="exp_style">
+          <option value="independent">Тәуелсіз / қашықтан</option>
+          <option value="team">Топтық / клиентке бағытталған</option>
+          <option value="field">Өндірістік / студиялық / зертхана</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="explore()">Ұсыну</button>
+      <button class="ghost" onclick="clearOut('exp_out')">Тазарту</button>
+    </div>
+    <div id="exp_out" style="margin-top:8px"></div>
+  </section>
+
+  <!-- Quick Test -->
+  <section class="card" id="test" style="margin-top:14px">
+    <h3>Карьера тесті (7 сұрақ)</h3>
+    <div id="testq"></div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="scoreTest()">Нәтиже</button>
+      <button class="ghost" onclick="resetTest()">Қалпына келтіру</button>
+    </div>
+    <div id="test_out" style="margin-top:8px"></div>
+  </section>
+
+  <!-- Chat -->
+  <section class="card" id="chat" style="margin-top:14px">
+    <div class="row"><h3>Сұрақ-жауап чат (демо)</h3><span class="chip small">AI-сыз</span></div>
+    <div class="chat" id="chatBox" aria-live="polite"></div>
+    <div class="row" style="margin-top:8px">
+      <input id="chatInput" type="text" placeholder="Сұрақ жазыңыз… (мыс: дизайн ұнайды)"/>
+      <button onclick="sendMsg()">Жіберу</button>
+      <button class="ghost" onclick="sampleChat()">Мысал</button>
+    </div>
+  </section>
+
+  <!-- Skills Gap -->
+  <section class="card" id="gap" style="margin-top:14px">
+    <h3>Skills Gap талдау</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Қолдағы дағдылар (үтір арқылы)</label>
+        <input id="haveSkills" type="text" placeholder="мыс: Excel, SQL, Figma, Коммуникация"/>
+      </div>
+      <div>
+        <label class="small muted">Мақсат мамандық</label>
+        <select id="targetCareer"></select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="analyzeGap()">Талдау</button>
+      <button class="ghost" onclick="fillSampleSkills()">Үлгі</button>
+    </div>
+    <div id="gap_out" style="margin-top:8px"></div>
+  </section>
+
+  <!-- AI-like Learning Plan -->
+  <section class="card" id="plan" style="margin-top:14px">
+    <h3>Оқу жоспары (4 апта, демо)</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Мамандық таңдаңыз</label>
+        <select id="planCareer"></select>
+      </div>
+      <div>
+        <label class="small muted">Сағат/апта</label>
+        <select id="hours"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="genPlan()">Жасау</button>
+      <button class="ghost" onclick="downloadPlan()">.txt жүктеу</button>
+    </div>
+    <div id="plan_out" style="margin-top:8px"></div>
+  </section>
+
+  <!-- Industry & Salary Insights -->
+  <section class="card" id="insights" style="margin-top:14px">
+    <h3>Сала тренді мен жалақы (демо)</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Мамандық</label>
+        <select id="insCareer"></select>
+      </div>
+      <div>
+        <label class="small muted">Аймақ</label>
+        <select id="region">
+          <option value="kz">Қазақстан (демо)</option>
+          <option value="eu">Еуропа (демо)</option>
+          <option value="us">АҚШ (демо)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="showInsights()">Көрсету</button>
+    </div>
+    <div id="ins_out" style="margin-top:8px"></div>
+    <p class="small muted">*Барлық сандар — демонстрациялық мысалдар.</p>
+  </section>
+
+  <!-- Portfolio Builder -->
+  <section class="card" id="portfolio" style="margin-top:14px">
+    <h3>Портфолио құрастыру</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Жоба атауы</label>
+        <input id="pf_title" type="text" placeholder="мыс: Лэндинг бетті қайта жасау"/>
+      </div>
+      <div>
+        <label class="small muted">Сілтеме (міндетті емес)</label>
+        <input id="pf_link" type="text" placeholder="https://..."/>
+      </div>
+    </div>
+    <label class="small muted">Қысқаша сипаттама</label>
+    <textarea id="pf_desc" placeholder="Не жасалған? Құралдар? Нәтиже?"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button onclick="addPortfolio()">Қосу</button>
+      <button class="ghost" onclick="downloadPortfolio()">HTML экспорт</button>
+      <button class="ghost" onclick="clearPortfolio()">Тазарту</button>
+    </div>
+    <div id="pf_list" style="margin-top:8px"></div>
+  </section>
+
+  <!-- Networking & Mentors -->
+  <section class="card" id="network" style="margin-top:14px">
+    <h3>Менторлар және нетворкинг (үлгі)</h3>
+    <div class="grid" id="mentor_list"></div>
+  </section>
+
+  <!-- Interview Prep -->
+  <section class="card" id="interview" style="margin-top:14px">
+    <h3>Интервьюге дайындық</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Мамандық</label>
+        <select id="ivCareer"></select>
+      </div>
+      <div>
+        <label class="small muted">Сұрақ</label>
+        <select id="ivQ"></select>
+      </div>
+    </div>
+    <label class="small muted">Жауабыңыз</label>
+    <textarea id="ivA"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button onclick="evalAnswer()">Бағалау</button>
+      <button class="ghost" onclick="sampleAnswer()">Үлгі жауап</button>
+    </div>
+    <div id="iv_out" style="margin-top:8px"></div>
+  </section>
+
+  <!-- Progress & Motivation -->
+  <section class="card" id="progress" style="margin-top:14px">
+    <h3>Мақсаттар және прогресс</h3>
+    <div class="grid">
+      <div>
+        <label class="small muted">Басты мақсат (6 ай)</label>
+        <input id="goal" type="text" placeholder="Мыс: Junior Data Analyst болу"/>
+      </div>
+      <div>
+        <label class="small muted">Мотивациялық кеңес</label>
         <div class="row">
-          <input id="chatInput" type="text" placeholder="Сұрағыңызды жазыңыз… (мыс: I like design, what career?)" />
-          <button onclick="sendMsg()">Send</button>
-          <button class="ghost" onclick="seedExamples()">Examples</button>
+          <button onclick="newTip()">Жаңа кеңес</button>
+          <span id="tipSpot" class="pill">Шағын жобалар жаса — бұл жылдамдық береді.</span>
         </div>
-        <p class="small muted">Ескертпе: бұл demo офлайн логикамен жауап береді (LLM жоқ).</p>
-      </div>
-
-      <!-- Daily Challenge & Tips -->
-      <div class="card">
-        <h3>Daily Challenge & Tips</h3>
-        <p id="daily"></p>
-        <div class="row">
-          <button onclick="newChallenge()">New challenge</button>
-          <button class="ghost" onclick="addTip()">Add random tip</button>
-        </div>
-        <ul id="tips" class="list"></ul>
       </div>
     </div>
-
-    <!-- Assessment Test -->
-    <div class="card" id="test" style="margin-top:14px">
-      <h3>Career Assessment (Quick)</h3>
-      <div class="grid">
-        <div>
-          <label class="muted small">What do you enjoy most?</label>
-          <select id="q1">
-            <option value="it">Coding / data / systems</option>
-            <option value="creative">Design / art / music</option>
-            <option value="business">Marketing / sales / finance</option>
-            <option value="science">Research / lab / analysis</option>
-            <option value="humanities">Teaching / writing / social impact</option>
-          </select>
-        </div>
-        <div>
-          <label class="muted small">Your strength?</label>
-          <select id="q2">
-            <option value="analysis">Analytical thinking</option>
-            <option value="aesthetics">Aesthetics & storytelling</option>
-            <option value="communication">Communication & leadership</option>
-            <option value="experiments">Experiments & curiosity</option>
-            <option value="empathy">Empathy & mentoring</option>
-          </select>
-        </div>
-        <div>
-          <label class="muted small">Work style</label>
-          <select id="q3">
-            <option value="independent">Independent / remote</option>
-            <option value="team">Team & client-facing</option>
-            <option value="field">Field / studio / lab</option>
-          </select>
-        </div>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button onclick="assess()">Get recommendations</button>
-        <button class="ghost" onclick="clearAssess()">Clear</button>
-      </div>
-      <div id="assessOut" style="margin-top:10px"></div>
+    <div class="hr"></div>
+    <div id="checklist" class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" onclick="resetProgress()">Прогресті тазарту</button>
+      <button class="ghost" onclick="saveGoal()">Мақсатты сақтау</button>
     </div>
+  </section>
 
-    <!-- Skills Gap Analyzer -->
-    <div class="card" id="gap" style="margin-top:14px">
-      <div class="section-title">
-        <h3>Skills Gap Analyzer</h3><span class="badge">multi-industry</span>
-      </div>
-      <div class="grid">
-        <div>
-          <label class="muted small">Your current skills (comma-separated)</label>
-          <input id="haveSkills" type="text" placeholder="e.g., Python, Excel, Figma, Communication" />
-        </div>
-        <div>
-          <label class="muted small">Target career</label>
-          <select id="targetCareer"></select>
-        </div>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button onclick="analyzeGap()">Analyze</button>
-        <button class="ghost" onclick="fillSampleSkills()">Sample</button>
-      </div>
-      <div id="gapOut" style="margin-top:10px"></div>
-    </div>
+  <!-- Resources -->
+  <section class="card" id="resources" style="margin-top:14px">
+    <h3>Ресурстар (мамандық бойынша)</h3>
+    <div id="res_out"></div>
+  </section>
 
-    <!-- Learning Plan -->
-    <div class="card" id="plan" style="margin-top:14px">
-      <h3>Personalized Learning Plan (4 weeks)</h3>
-      <div class="grid">
-        <div>
-          <label class="muted small">Select career</label>
-          <select id="planCareer"></select>
-        </div>
-        <div>
-          <label class="muted small">Hours per week</label>
-          <select id="hours">
-            <option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option>
-          </select>
-        </div>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button onclick="genPlan()">Generate plan</button>
-        <button class="ghost" onclick="downloadPlan()">Download .txt</button>
-      </div>
-      <div id="planOut" style="margin-top:10px"></div>
-    </div>
+  <footer>© 2025 Career Mentor AI — браузерлік демо (серверсіз)</footer>
+</div>
 
-    <!-- Progress Tracker -->
-    <div class="card" id="progress" style="margin-top:14px">
-      <div class="section-title">
-        <h3>Progress Tracker</h3><span class="badge">saved locally</span>
-      </div>
-      <div id="checklist" class="checklist"></div>
-      <div class="row" style="margin-top:8px">
-        <button onclick="resetProgress()">Reset</button>
-      </div>
-    </div>
+<script>
+/* ========== Деректер (қазақша интерфейске арналған) ========== */
+const careers = [
+  {id:'software_dev',name:'Бағдарламашы',area:'IT',
+   skills:['Python','Git','Алгоритмдер','Дерекқорлар','API'],
+   resources:['Python жобасы құру','Git & GitHub','REST API негіздері','LeetCode тапсырмалары'],
+   plan:['Python негіздері','Git + консольдық жоба','Flask/FastAPI + JSON','Мини-жоба + README'],
+   salary:{kz:600000,eu:2800,us:5500}, trend:'өсу', demand:'жоғары'},
+  {id:'data_analyst',name:'Data Analyst',area:'Бизнес / IT',
+   skills:['Excel','SQL','Python','Pandas','DataViz'],
+   resources:['Excel және pivot','SQL JOIN практикалары','Pandas тазалау','Матplotlib dashboard'],
+   plan:['Excel & тазалау','SQL негіздері','Pandas EDA','Dashboard + есеп'],
+   salary:{kz:450000,eu:2600,us:5000}, trend:'өсу', demand:'жоғары'},
+  {id:'ux_designer',name:'UX/UI дизайнер',area:'Шығармашылық',
+   skills:['Figma','Wireframing','Prototyping','UX зерттеу','Типография'],
+   resources:['Figma практикасы','Usability қағидалары','Прототиптеу','Case study жазу'],
+   plan:['Figma негіздері','Wireflows','Пайдаланушы тесті','Case study'],
+   salary:{kz:400000,eu:2400,us:4800}, trend:'тұрақты', demand:'орташа'},
+  {id:'graphic_designer',name:'Графикалық дизайнер',area:'Шығармашылық',
+   skills:['Композиция','Түстер теориясы','Иллюстрация','Photoshop','Брендинг'],
+   resources:['Түстер жаттығулары','Лого челлендж','Постер сериясы','Портфолио PDF'],
+   plan:['Түстер/композиция','Лого + бренд','Постер сериясы','Портфолио'],
+   salary:{kz:350000,eu:2000,us:4000}, trend:'тұрақты', demand:'орташа'},
+  {id:'marketing',name:'Цифрлік маркетолог',area:'Бизнес',
+   skills:['Копирайтинг','SEO','Аналитика','Әлеуметтік медиа','Email'],
+   resources:['3 жарнама мәтіні','On-page SEO','GA негіздері','Контент кестесі'],
+   plan:['Аудитория & хабар','SEO + блог','Аналитика','Кампания жоспары'],
+   salary:{kz:380000,eu:2200,us:4200}, trend:'өсу', demand:'орташа'},
+  {id:'teacher',name:'Мұғалім / репетитор',area:'Гуманитарлық',
+   skills:['Оқу жоспарлау','Коммуникация','Бағалау','Сынып басқаруы','Эмпатия'],
+   resources:['Оқу жоспарлары','Қызықты оқыту техникалары','Бағалау үлгілері','Ата-анамен байланыс'],
+   plan:['Оқу жоспарлары','Белсенді тапсырмалар','Бағалау','Демо сабақ'],
+   salary:{kz:300000,eu:1800,us:3500}, trend:'тұрақты', demand:'тұрақты'},
+  {id:'biolab',name:'Лаборант',area:'Ғылым',
+   skills:['Қауіпсіздік','Пипеттеу','Жазбалар','Статистика','Есеп беру'],
+   resources:['Жұмыс қауіпсіздігі','Пипеттеу жаттығулары','Лаб журналы','Excel статистикасы'],
+   plan:['SOP & қауіпсіздік','Техникалар','Деректер жазу','Есеп жазу'],
+   salary:{kz:420000,eu:2300,us:4100}, trend:'өсу', demand:'орташа'}
+];
 
-    <!-- Resources & Portfolio ideas -->
-    <div class="grid" id="resources" style="margin-top:14px">
-      <div class="card">
-        <h3>Resources (by career)</h3>
-        <div id="resOut" class="list"></div>
-      </div>
-      <div class="card">
-        <h3>Portfolio Ideas (creative + others)</h3>
-        <ul class="list" id="pfIdeas"></ul>
-      </div>
-    </div>
+const mentorSamples = [
+  {role:'UX дизайнер',name:'Айгерім Д.',link:'https://www.linkedin.com/'},
+  {role:'Data Analyst',name:'Серік К.',link:'https://www.linkedin.com/'},
+  {role:'Бағдарламашы',name:'Дана С.',link:'https://www.linkedin.com/'},
+  {role:'Маркетолог',name:'Руслан М.',link:'https://www.linkedin.com/'}
+];
 
-    <footer>© 2025 Career Mentor AI — demo (client-only)</footer>
-  </div>
+const interviewQs = {
+  software_dev:[
+    'Негізгі операциялардың Big-O күрделілігін түсіндіріңіз.',
+    'REST деген не және API қалай жобалайсыз?'
+  ],
+  data_analyst:[
+    'INNER және LEFT JOIN айырмашылығы қандай?',
+    'Жоғалған мәндерді қалай өңдейсіз?'
+  ],
+  ux_designer:[
+    'Дизайн процесін қадамдап түсіндіріңіз.',
+    'Пайдаланушыны қалай тестілеңіз?'
+  ],
+  marketing:[
+    'CTR деген не және оны қалай жақсартуға болады?',
+    'On-page SEO негізгі факторлары қандай?'
+  ],
+  teacher:[
+    'Әртүрлі оқушыларды қалай тартадысыз?',
+    'Бағалау жүйесін қалай құрасыз?'
+  ],
+  biolab:[
+    'Лаборатория қауіпсіздігінің негізгі ережелері?',
+    'Деректерді қалай дәл жазасыз?'
+  ],
+  graphic_designer:[
+    'Түстер теориясының негізгі қағидалары',
+    'Күшті бренд идентификациясын не құрастырады?'
+  ]
+};
 
-  <script>
-    // ---------- Demo Data ----------
-    const careers = [
-      {id:'software_dev', name:'Software Developer', area:'IT',
-        skills:['Python','Git','Algorithms','Databases','APIs'],
-        resources:[
-          'Python basics → small CRUD app',
-          'Git & GitHub workflow',
-          'Build a REST API',
-          'LeetCode 20 easy problems'
-        ],
-        plan:[
-          'Week1: Python syntax, functions, data structures',
-          'Week2: Git/GitHub + small console app',
-          'Week3: Flask/FastAPI REST + JSON',
-          'Week4: Final mini-project + README'
-        ]},
-      {id:'data_analyst', name:'Data Analyst', area:'Business/IT',
-        skills:['Excel','SQL','Python','Pandas','DataViz'],
-        resources:[
-          'Excel basics & pivot tables',
-          'SQL SELECT/JOIN practice',
-          'Pandas 101 + cleaning data',
-          'Visualization: matplotlib'
-        ],
-        plan:[
-          'Week1: Excel & data cleaning',
-          'Week2: SQL basics + exercises',
-          'Week3: Pandas + EDA',
-          'Week4: Dashboard + report'
-        ]},
-      {id:'ux_designer', name:'UX/UI Designer', area:'Creative',
-        skills:['Figma','Wireframing','Prototyping','UX Research','Typography'],
-        resources:[
-          'Figma auto-layout practice',
-          'Usability heuristics',
-          'Rapid prototyping in Figma',
-          'Portfolio case study write-up'
-        ],
-        plan:[
-          'Week1: Figma basics + 1 screen',
-          'Week2: Wireframes & flows',
-          'Week3: Prototype + user test',
-          'Week4: Case study & polish'
-        ]},
-      {id:'graphic_designer', name:'Graphic Designer', area:'Creative',
-        skills:['Composition','Color Theory','Illustration','Photoshop','Branding'],
-        resources:[
-          'Color & composition drills',
-          'Logo redesign challenge',
-          'Poster series (3 themes)',
-          'Portfolio PDF assembly'
-        ],
-        plan:[
-          'Week1: Color/comp exercises',
-          'Week2: Logo + brand sheet',
-          'Week3: Poster series',
-          'Week4: Portfolio curation'
-        ]},
-      {id:'marketing', name:'Digital Marketer', area:'Business',
-        skills:['Copywriting','SEO','Analytics','Social Media','Email'],
-        resources:[
-          'Write 3 ad copies',
-          'On-page SEO checklist',
-          'GA basics with sample data',
-          'Content calendar (4w)'
-        ],
-        plan:[
-          'Week1: Audience & messaging',
-          'Week2: SEO basics + blog',
-          'Week3: Analytics intro',
-          'Week4: Campaign plan'
-        ]},
-      {id:'teacher', name:'Teacher / Tutor', area:'Humanities',
-        skills:['Curriculum','Communication','Assessment','Classroom Mgmt','Empathy'],
-        resources:[
-          'Lesson plan templates',
-          'Active learning techniques',
-          'Assessment rubric samples',
-          'Parent communication guide'
-        ],
-        plan:[
-          'Week1: Lesson plans',
-          'Week2: Activities & engagement',
-          'Week3: Assessment design',
-          'Week4: Demo class & feedback'
-        ]},
-      {id:'biolab', name:'Lab Technician', area:'Science',
-        skills:['Safety','Pipetting','Record keeping','Basic Statistics','Reporting'],
-        resources:[
-          'Lab safety checklist',
-          'Pipetting drills',
-          'Notebook standards',
-          'Simple stats in Excel'
-        ],
-        plan:[
-          'Week1: Safety & SOPs',
-          'Week2: Techniques practice',
-          'Week3: Data logging',
-          'Week4: Report writing'
-        ]}
-    ];
+const tipsPool = [
+  'Аптасына бір рет нетворкинг жаса — тұрақтылық маңызды.',
+  'Күн сайын бір жетістік жазып отырың.',
+  'Шағын жобаларды шығарып отыру — жылдамдық береді.',
+  'Ерте және жиі кері байланыс сұра.',
+  'Бір айға бір негізгі дағдыға фокус жаса.'
+];
 
-    const portfolioIdeas = [
-      'Creative: Re-design a local brand (logo + style guide)',
-      'Creative: Poster series about a social theme',
-      'IT: Build a small REST API with docs',
-      'IT: Data analysis report with dashboard',
-      'Business: 4-week content calendar + metrics',
-      'Humanities: Lesson plan pack + demo video',
-      'Science: Mini lab protocol + sample report'
-    ];
+const dailyChallenges = [
+  'LinkedIn арқылы 1 менторға хабарлас.',
+  '150 сөздік рефлексия жаз.',
+  '20 минуттық оқу модулін аяқта.',
+  'CV-дің қысқаша бөлігін жаңарт.',
+  'Жобаның wireframe-ін сыз.',
+  '2 практикалық тапсырманы орында.',
+  'Бір мақала оқып, 3 негізгі ой жаз.'
+];
 
-    const dailyChallenges = [
-      'Reach out to 1 mentor on LinkedIn and ask 1 question.',
-      'Write a 150-word reflection on your career interests.',
-      'Complete a 20-minute tutorial in your target field.',
-      'Revise your CV summary in 3 sentences.',
-      'Sketch a wireframe/diagram for your next project.',
-      'Solve 2 practice tasks (any platform).',
-      'Read 1 article and note 3 insights.'
-    ];
-
-    const tipsPool = [
-      'Network regularly: small consistent steps win.',
-      'Document your progress weekly.',
-      'Ship small projects — momentum beats perfection.',
-      'Ask for feedback early and often.',
-      'Focus: one main skill per month.'
-    ];
-
-    // ---------- Populate selects ----------
-    const targetSel = document.getElementById('targetCareer');
-    const planSel = document.getElementById('planCareer');
-    careers.forEach(c=>{
-      const opt1=document.createElement('option'); opt1.value=c.id; opt1.textContent=`${c.name} (${c.area})`; targetSel.appendChild(opt1);
-      const opt2=document.createElement('option'); opt2.value=c.id; opt2.textContent=`${c.name} (${c.area})`; planSel.appendChild(opt2);
+/* ================= Initialization ================= */
+function mountCareers(){
+  const tSel = document.getElementById('targetCareer');
+  const pSel = document.getElementById('planCareer');
+  const iSel = document.getElementById('insCareer');
+  const ivSel= document.getElementById('ivCareer');
+  [tSel,pSel,iSel,ivSel].forEach(s=>{ s.innerHTML=''; });
+  careers.forEach(c=>{
+    [tSel,pSel,iSel,ivSel].forEach(sel=>{
+      const o=document.createElement('option'); o.value=c.id; o.textContent=`${c.name} (${c.area})`; sel.appendChild(o);
     });
+  });
+}
+mountCareers();
 
-    // ---------- Chat ----------
-    const chatBox=document.getElementById('chatBox');
-    const chatInput=document.getElementById('chatInput');
+/* ======== Test rendering (7 сұрақ) ======== */
+const testQuestions = [
+  {k:'pref',opts:['Creative','Data','Business','Science','Humanities']},
+  {k:'strength',opts:['Aesthetics','Analysis','Communication','Experiments','Empathy']},
+  {k:'style',opts:['Independent','Team','Field']},
+  {k:'task',opts:['Design UI','Write SQL','Write copy','Lab protocol','Lesson plan']},
+  {k:'tool',opts:['Figma','Python','Excel','Pipette','Slides']},
+  {k:'env',opts:['Studio','IDE','Office','Lab','Classroom']},
+  {k:'impact',opts:['Delight users','Find insights','Grow revenue','Validate results','Teach people']}
+];
+function renderTest(){
+  const box=document.getElementById('testq'); box.innerHTML='';
+  testQuestions.forEach((q,idx)=>{
+    const s=document.createElement('select'); s.id='tq_'+idx;
+    q.opts.forEach(o=>{ const opt=document.createElement('option'); opt.textContent=o; s.appendChild(opt); });
+    const wrap=document.createElement('div'); wrap.className='row';
+    wrap.innerHTML=`<span class="pill">${idx+1}</span>`; wrap.appendChild(s); box.appendChild(wrap);
+  });
+}
+renderTest();
+function scoreTest(){
+  const picks=[...Array(testQuestions.length)].map((_,i)=>document.getElementById('tq_'+i).value.toLowerCase());
+  let score={it:0,creative:0,business:0,science:0,humanities:0};
+  picks.forEach(v=>{
+    if(['python','sql','ide','data','insights'].some(k=>v.includes(k))) score.it++;
+    if(['figma','design','studio','delight'].some(k=>v.includes(k))) score.creative++;
+    if(['excel','copy','office','revenue','business'].some(k=>v.includes(k))) score.business++;
+    if(['lab','pipette','validate','science','results'].some(k=>v.includes(k))) score.science++;
+    if(['teach','lesson','classroom','people','slides','humanities'].some(k=>v.includes(k))) score.humanities++;
+  });
+  const best = Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];
+  const map={it:['Бағдарламашы','Data Analyst'], creative:['UX/UI дизайнер','Графикалық дизайнер'], business:['Цифрлік маркетолог'], science:['Лаборант'], humanities:['Мұғалім / репетитор']};
+  document.getElementById('test_out').innerHTML =
+    `<div class="chip"><strong>Ұсынымдар:</strong> ${map[best].join(', ')}</div>`;
+}
+function resetTest(){ renderTest(); document.getElementById('test_out').innerHTML=''; }
 
-    function addBubble(text, cls){
-      const div=document.createElement('div');
-      div.className='bubble '+cls;
-      div.textContent=text;
-      chatBox.appendChild(div);
-      chatBox.scrollTop=chatBox.scrollHeight;
-    }
-    function botReply(msg){
-      const m=msg.toLowerCase();
-      // simple rule-based hints
-      if(m.includes('design')||m.includes('ui')||m.includes('ux')||m.includes('art')){
-        return 'Ұсыныс: UX/UI Designer немесе Graphic Designer. Алғашқы қадам: Figma негіздері + 1 экран/постер макеті.';
-      }
-      if(m.includes('data')||m.includes('python')||m.includes('code')){
-        return 'Ұсыныс: Data Analyst немесе Software Developer. Қадам: Excel/SQL немесе Python+Flask мини-жоба.';
-      }
-      if(m.includes('teach')||m.includes('teacher')||m.includes('education')){
-        return 'Ұсыныс: Teacher/Tutor бағыты. Қадам: 1 сабақ жоспарын жасап, шағын demo өткізу.';
-      }
-      if(m.includes('lab')||m.includes('science')){
-        return 'Ұсыныс: Lab Technician. Қадам: safety & SOP, 1 қысқа протокол жазу.';
-      }
-      if(m.includes('market')||m.includes('business')){
-        return 'Ұсыныс: Digital Marketer. Қадам: 1 мақсатты аудитория + 3 жарнама мәтіні.';
-      }
-      return 'Нақтылау үшін қызығушылығыңды жаз: design / data / business / science / teaching.';
-    }
-    function sendMsg(){
-      const msg=chatInput.value.trim();
-      if(!msg) return;
-      addBubble(msg,'me');
-      addBubble(botReply(msg),'bot');
-      chatInput.value='';
-      chatInput.focus();
-    }
-    function seedExamples(){
-      const ex='I like design and visuals. What career fits me?';
-      chatInput.value=ex; chatInput.focus();
-    }
+/* ================= Chat (ереже-негізді) ================= */
+const chatBox=document.getElementById('chatBox');
+function addBubble(text,cls){ const d=document.createElement('div'); d.className='bubble '+cls; d.textContent=text; chatBox.appendChild(d); chatBox.scrollTop=chatBox.scrollHeight; }
+function botReply(m){
+  const s=m.toLowerCase();
+  if(s.includes('дизайн')||s.includes('ux')||s.includes('figma')||s.includes('арт'))
+    return 'Ұсыныс: UX/UI немесе графикалық дизайн. Алғашқы қадам: Figma негіздері мен 1 case study жасаңыз.';
+  if(s.includes('data')||s.includes('python')||s.includes('sql')||s.includes('код'))
+    return 'Ұсыныс: Data Analyst немесе Бағдарламашы. Алғашқы қадам: Excel/SQL немесе Python + шағын жоба.';
+  if(s.includes('маркет')||s.includes('seo')||s.includes('жарнама'))
+    return 'Ұсыныс: Цифрлік маркетолог. 3 жарнама мәтінін жазып, шағын кампания жоспарлаңыз.';
+  if(s.includes('ұстаз')||s.includes('оқыту')||s.includes('білім'))
+    return 'Ұсыныс: Мұғалім/репетитор. 30 минуттық сабақ жоспарын дайындап, демонстрация жасаңыз.';
+  if(s.includes('зертхана')||s.includes('лаб')||s.includes('pipette'))
+    return 'Ұсыныс: Лаборант. SOP және қауіпсіздік бойынша оқу жүргізіңіз.';
+  return 'Қызығушылығыңызды нақтылап жазыңыз: дизайн / data / бизнес / ғылым / оқыту.';
+}
+function sendMsg(){
+  const val=document.getElementById('chatInput').value.trim(); if(!val) return;
+  addBubble(val,'me'); addBubble(botReply(val),'bot'); document.getElementById('chatInput').value='';
+}
+function sampleChat(){ document.getElementById('chatInput').value='Маған дизайн ұнайды. Қай бағыт жарайды?'; }
 
-    // ---------- Daily Challenge & Tips ----------
-    function newChallenge(){
-      const pick=dailyChallenges[Math.floor(Math.random()*dailyChallenges.length)];
-      document.getElementById('daily').innerHTML = '<span class="badge">Today</span> '+pick;
-    }
-    function addTip(){
-      const li=document.createElement('li');
-      li.textContent=tipsPool[Math.floor(Math.random()*tipsPool.length)];
-      document.getElementById('tips').appendChild(li);
-    }
-    newChallenge(); // initial
+/* ================= Skills Gap ================== */
+function normSet(list){return new Set(list.map(s=>s.trim().toLowerCase()).filter(Boolean));}
+function analyzeGap(){
+  const have=normSet((document.getElementById('haveSkills').value||'').split(','));
+  const id=document.getElementById('targetCareer').value;
+  const c=careers.find(x=>x.id===id);
+  const need=normSet(c.skills);
+  const missing=[...need].filter(s=>!have.has(s.toLowerCase()));
+  const overlap=[...need].filter(s=>have.has(s.toLowerCase()));
+  document.getElementById('gap_out').innerHTML =
+    `<div><strong>${c.name}</strong> <span class="muted">(${c.area})</span></div>
+     <div class="hr"></div>
+     <div><span class="ok">Бар:</span> ${overlap.join(', ')||'—'}</div>
+     <div><span class="warn">Жетпейді:</span> ${missing.join(', ')||'—'}</div>`;
+}
+function fillSampleSkills(){ document.getElementById('haveSkills').value='Excel, SQL, Коммуникация, Figma'; }
 
-    // ---------- Assessment ----------
-    function assess(){
-      const q1=document.getElementById('q1').value;
-      const q2=document.getElementById('q2').value;
-      const q3=document.getElementById('q3').value;
-      let rec=[];
-      if(q1==='it'||q2==='analysis') rec.push('Software Developer','Data Analyst');
-      if(q1==='creative'||q2==='aesthetics') rec.push('UX/UI Designer','Graphic Designer');
-      if(q1==='business'||q2==='communication') rec.push('Digital Marketer');
-      if(q1==='science'||q2==='experiments') rec.push('Lab Technician');
-      if(q1==='humanities'||q2==='empathy') rec.push('Teacher / Tutor');
-      // work style nuance
-      if(q3==='field') rec.push('Lab Technician','Graphic Designer (studio)');
-      rec=[...new Set(rec)];
-      const out=document.getElementById('assessOut');
-      if(rec.length===0){ out.innerHTML='<span class="warn">No clear match. Try different answers.</span>'; return; }
-      out.innerHTML='<strong>Recommendations:</strong> '+rec.join(', ');
-    }
-    function clearAssess(){ document.getElementById('assessOut').innerHTML=''; }
+/* ================= Learning Plan ================== */
+function genPlan(){
+  const id=document.getElementById('planCareer').value;
+  const hrs=parseInt(document.getElementById('hours').value,10);
+  const c=careers.find(x=>x.id===id);
+  const lines=[
+    `Мамандық: ${c.name} (${c.area}) — ${hrs} сағ/апта`,
+    'Жоспар:',
+    `1) ${c.plan[0]}`,
+    `2) ${c.plan[1]}`,
+    `3) ${c.plan[2]}`,
+    `4) ${c.plan[3]}`,
+    '',
+    'Ресурстар:',
+    ...c.resources.map(r=>'- '+r)
+  ];
+  document.getElementById('plan_out').innerHTML=`<pre class="small" style="white-space:pre-wrap">${lines.join('\n')}</pre>`;
+  seedChecklist(c);
+  mountResources();
+}
+function downloadPlan(){
+  const text=document.getElementById('plan_out').innerText || 'Алдымен оқу жоспарын құрыңыз.';
+  const blob=new Blob([text],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='learning_plan.txt'; a.click(); URL.revokeObjectURL(a.href);
+}
 
-    // ---------- Skills Gap ----------
-    function normSet(list){ return new Set(list.map(s=>s.trim().toLowerCase()).filter(Boolean)); }
-    function analyzeGap(){
-      const have=normSet((document.getElementById('haveSkills').value||'').split(','));
-      const targetId=document.getElementById('targetCareer').value;
-      const career=careers.find(c=>c.id===targetId);
-      const need=normSet(career.skills);
-      const missing=[...need].filter(s=>!have.has(s.toLowerCase()));
-      const overlap=[...need].filter(s=>have.has(s.toLowerCase()));
-      const out=document.getElementById('gapOut');
-      out.innerHTML = `
-        <div><strong>Target:</strong> ${career.name} <span class="muted">(${career.area})</span></div>
-        <div class="hr"></div>
-        <div><span class="ok">You have:</span> ${overlap.join(', ')||'—'}</div>
-        <div><span class="warn">Missing:</span> ${missing.join(', ')||'—'}</div>
-      `;
-    }
-    function fillSampleSkills(){
-      document.getElementById('haveSkills').value='Excel, SQL, Communication, Figma';
-    }
+/* ================= Insights (демо) ================= */
+function showInsights(){
+  const id=document.getElementById('insCareer').value; const region=document.getElementById('region').value;
+  const c=careers.find(x=>x.id===id);
+  const curr = c.salary[region];
+  const currency = region==='kz' ? '₸/ай' : (region==='eu' ? '€/ай' : '$/ай');
+  document.getElementById('ins_out').innerHTML =
+    `<div class="row">
+       <div class="chip"><strong>Тренд:</strong> ${c.trend}</div>
+       <div class="chip"><strong>Орташа жалақы:</strong> ${curr} ${currency}</div>
+       <div class="chip"><strong>Сұраныс:</strong> ${c.demand}</div>
+     </div>`;
+}
 
-    // ---------- Learning Plan ----------
-    function genPlan(){
-      const id=document.getElementById('planCareer').value;
-      const hrs=parseInt(document.getElementById('hours').value,10);
-      const c=careers.find(x=>x.id===id);
-      const lines = [
-        `Career: ${c.name} (${c.area}) — ${hrs}h/week`,
-        'Plan:',
-        `1) ${c.plan[0]}`,
-        `2) ${c.plan[1]}`,
-        `3) ${c.plan[2]}`,
-        `4) ${c.plan[3]}`,
-        '',
-        'Resources:',
-        ...c.resources.map(r=>'- '+r)
-      ];
-      document.getElementById('planOut').innerHTML =
-        '<pre class="small" style="white-space:pre-wrap">'+lines.join('\n')+'</pre>';
-      // seed checklist
-      seedChecklist(c);
-      // seed resources view
-      renderResources(c);
-    }
-    function downloadPlan(){
-      const text=document.getElementById('planOut').innerText || 'No plan yet. Generate first.';
-      const blob=new Blob([text],{type:'text/plain'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='learning_plan.txt';
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
+/* ================= Portfolio ================= */
+const PF_KEY='cm_portfolio';
+function readPF(){ return JSON.parse(localStorage.getItem(PF_KEY)||'[]'); }
+function writePF(v){ localStorage.setItem(PF_KEY, JSON.stringify(v)); }
+function renderPF(){
+  const list=readPF(); const box=document.getElementById('pf_list');
+  if(!list.length){ box.innerHTML=`<span class="muted">Портфолиода жобалар жоқ.</span>`; return; }
+  box.innerHTML = list.map((p,i)=>`
+    <div class="card">
+      <strong>${p.title}</strong> ${p.link?`<a class="kbd" target="_blank" href="${p.link}">сілтеме</a>`:''}
+      <div class="small muted">${p.desc||''}</div>
+      <div class="row" style="margin-top:6px"><button class="ghost" onclick="delPF(${i})">Жою</button></div>
+    </div>`).join('');
+}
+function addPortfolio(){
+  const t=document.getElementById('pf_title').value.trim();
+  const l=document.getElementById('pf_link').value.trim();
+  const d=document.getElementById('pf_desc').value.trim();
+  if(!t) return;
+  const list=readPF(); list.push({title:t,link:l,desc:d}); writePF(list); renderPF();
+  document.getElementById('pf_title').value=''; document.getElementById('pf_link').value=''; document.getElementById('pf_desc').value='';
+}
+function delPF(i){ const list=readPF(); list.splice(i,1); writePF(list); renderPF(); }
+function clearPortfolio(){ writePF([]); renderPF(); }
+function downloadPortfolio(){
+  const items=readPF();
+  const html = `<!doctype html><meta charset="utf-8"><title>Portfolio</title>
+  <h2>Portfolio</h2>${items.map(p=>`<div><h3>${p.title}</h3>${p.link?`<a href="${p.link}" target="_blank">${p.link}</a>`:''}<p>${p.desc||''}</p></div>`).join('<hr/>')}`;
+  const blob=new Blob([html],{type:'text/html'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='portfolio.html'; a.click(); URL.revokeObjectURL(a.href);
+}
 
-    // ---------- Progress (localStorage) ----------
-    const defaultTasks=[
-      'Create/update CV (1 page)',
-      'Pick target career & analyze gap',
-      'Finish Week 1 tasks',
-      'Publish a mini project / case study',
-      'Ask feedback from a mentor'
-    ];
-    function seedChecklist(career){
-      const key='cm_checklist';
-      const exists=JSON.parse(localStorage.getItem(key)||'null');
-      const items = exists?.items || defaultTasks.map(t=>({text:t, done:false}));
-      localStorage.setItem(key, JSON.stringify({career:career.name, items}));
-      renderChecklist();
-    }
-    function renderChecklist(){
-      const key='cm_checklist';
-      const data=JSON.parse(localStorage.getItem(key)||'{"items":[]}');
-      const box=document.getElementById('checklist');
-      box.innerHTML='';
-      data.items.forEach((it,i)=>{
-        const id='chk_'+i;
-        const wrap=document.createElement('label');
-        wrap.innerHTML = `<input type="checkbox" id="${id}" ${it.done?'checked':''}> <span>${it.text}</span>`;
-        wrap.querySelector('input').addEventListener('change',e=>{
-          data.items[i].done=e.target.checked;
-          localStorage.setItem(key, JSON.stringify(data));
-        });
-        box.appendChild(wrap);
-      });
-      if(data.items.length===0){
-        defaultTasks.forEach(t=>box.appendChild(Object.assign(document.createElement('div'),{textContent:t})));
-      }
-    }
-    function resetProgress(){
-      localStorage.removeItem('cm_checklist');
-      renderChecklist();
-    }
-    renderChecklist();
+/* ================= Mentors ================= */
+function mountMentors(){
+  const box=document.getElementById('mentor_list'); box.innerHTML='';
+  mentorSamples.forEach(m=>{
+    const div=document.createElement('div'); div.className='card';
+    div.innerHTML=`<strong>${m.name}</strong><br/><span class="muted">${m.role}</span><div class="hr"></div>
+                   <a href="${m.link}" target="_blank" class="kbd">LinkedIn</a>`;
+    box.appendChild(div);
+  });
+}
+mountMentors();
 
-    // ---------- Resources & Portfolio ----------
-    function renderResources(c=careers[0]){
-      const res=document.getElementById('resOut');
-      res.innerHTML = `
-        <div><strong>${c.name}</strong> <span class="muted">(${c.area})</span></div>
-        <ul class="list">${c.resources.map(r=>`<li>${r}</li>`).join('')}</ul>
-      `;
-    }
-    function renderPortfolio(){
-      const ul=document.getElementById('pfIdeas');
-      ul.innerHTML = portfolioIdeas.map(i=>`<li>${i}</li>`).join('');
-    }
-    renderResources();
-    renderPortfolio();
-  </script>
+/* ================= Interview Prep ================= */
+function mountInterviewQs(){
+  const sel=document.getElementById('ivCareer');
+  const qSel=document.getElementById('ivQ'); qSel.innerHTML='';
+  const id=sel.value; const list=interviewQs[id]||[];
+  list.forEach(q=>{ const o=document.createElement('option'); o.textContent=q; qSel.appendChild(o); });
+}
+document.getElementById('ivCareer').addEventListener('change',mountInterviewQs);
+mountInterviewQs();
+
+function sampleAnswer(){
+  const q=document.getElementById('ivQ').value;
+  document.getElementById('ivA').value = `Жауап: ${q}\nҚұрылым: анықтама → мысал → нәтиже.\nМысал: [жоба/метрика енгізіңіз].`;
+}
+function evalAnswer(){
+  const txt=document.getElementById('ivA').value.trim();
+  let fb='Жауап тым қысқа — құрылым және мысал қосыңыз.';
+  if(txt.length>140) fb='Жақсы. 1–2 нақты мысал немесе көрсеткіш қосса болды.';
+  if(/(мысал|метрик|нәтиже|оптимиз|usability|join|normalization|rest)/i.test(txt) && txt.length>200) fb='Күшті жауап — анық құрылым және мысал бар.';
+  document.getElementById('iv_out').innerHTML = `<div class="chip">${fb}</div>`;
+}
+
+/* ================= Progress & Tips ================= */
+const CK_KEY='cm_checklist', GOAL_KEY='cm_goal';
+function seedChecklist(career){
+  const items = (JSON.parse(localStorage.getItem(CK_KEY)||'null')?.items) ||
+    ['CV жаңарту','Мақсат таңдап gap талдау','1-аптаны аяқтау','Мини-жоба жариялау','Ментордан фидбек алу'].map(t=>({text:t,done:false}));
+  localStorage.setItem(CK_KEY, JSON.stringify({career:career.name, items}));
+  renderChecklist();
+}
+function renderChecklist(){
+  const data=JSON.parse(localStorage.getItem(CK_KEY)||'{"items":[]}');
+  const box=document.getElementById('checklist'); box.innerHTML='';
+  const col=document.createElement('div'); col.style.minWidth='260px';
+  (data.items||[]).forEach((it,i)=>{
+    const id='chk_'+i;
+    const row=document.createElement('div'); row.className='row';
+    row.innerHTML=`<label><input type="checkbox" id="${id}" ${it.done?'checked':''}/> ${it.text}</label>`;
+    row.querySelector('input').addEventListener('change',e=>{
+      data.items[i].done=e.target.checked; localStorage.setItem(CK_KEY, JSON.stringify(data));
+    });
+    col.appendChild(row);
+  });
+  box.appendChild(col);
+  const g=document.createElement('div'); g.style.minWidth='260px';
+  g.innerHTML=`<div class="muted small">Мақсат:</div><div class="pill">${localStorage.getItem(GOAL_KEY)||'-'}</div>`;
+  box.appendChild(g);
+}
+renderChecklist();
+function resetProgress(){ localStorage.removeItem(CK_KEY); renderChecklist(); }
+function saveGoal(){ const v=document.getElementById('goal').value.trim(); if(v) localStorage.setItem(GOAL_KEY,v); renderChecklist(); }
+function newTip(){ const tip=tipsPool[Math.floor(Math.random()*tipsPool.length)]; document.getElementById('tipSpot').textContent=tip; }
+
+/* ================= Resources ================= */
+function mountResources(){
+  const res=document.getElementById('res_out');
+  res.innerHTML = careers.map(c=>`
+    <details>
+      <summary><strong>${c.name}</strong> <span class="muted">(${c.area})</span></summary>
+      <div style="padding:8px 12px">
+        <div><em>Ресурстар:</em></div>
+        <ul class="clean">${c.resources.map(r=>`<li>${r}</li>`).join('')}</ul>
+      </div>
+    </details>
+  `).join('');
+}
+mountResources();
+
+/* ================= Utilities init ================= */
+function explore(){
+  const enjoy=document.getElementById('exp_enjoy').value;
+  const strength=document.getElementById('exp_strength').value;
+  const style=document.getElementById('exp_style').value;
+  let rec=[];
+  if(enjoy==='it'||strength==='analysis') rec.push('Бағдарламашы','Data Analyst');
+  if(enjoy==='creative'||strength==='aesthetics') rec.push('UX/UI дизайнер','Графикалық дизайнер');
+  if(enjoy==='business'||strength==='communication') rec.push('Цифрлік маркетолог');
+  if(enjoy==='science'||strength==='experiments') rec.push('Лаборант');
+  if(enjoy==='humanities'||strength==='empathy') rec.push('Мұғалім / репетитор');
+  if(style==='field') rec.push('Лаборант','Графикалық дизайнер (студия)');
+  rec=[...new Set(rec)];
+  const out=document.getElementById('exp_out');
+  if(!rec.length){ out.innerHTML=`<span class="bad">Дәл сәйкестік табылмады. Басқа жауаппен көріңіз.</span>`; return; }
+  out.innerHTML = `<strong>Ұсынымдар:</strong> ${rec.join(', ')}`;
+}
+function clearOut(id){ document.getElementById(id).innerHTML=''; }
+
+/* ================= Chat helpers ================= */
+function addBubble(text,cls){ const d=document.createElement('div'); d.className='bubble '+cls; d.textContent=text; chatBox.appendChild(d); chatBox.scrollTop=chatBox.scrollHeight; }
+function sendMsg(){ const val=document.getElementById('chatInput').value.trim(); if(!val) return; addBubble(val,'me'); addBubble(botReply(val),'bot'); document.getElementById('chatInput').value=''; }
+function sampleChat(){ document.getElementById('chatInput').value='Маған дизайн ұнайды. Қандай жол жарайды?'; }
+
+/* ================= Mount defaults ================= */
+function init(){
+  mountCareers(); mountResources(); renderPF(); renderChecklist(); mountMentors(); showInsights();
+  document.getElementById('insCareer').value=careers[0].id;
+  document.getElementById('planCareer').value=careers[0].id;
+  document.getElementById('targetCareer').value=careers[0].id;
+  document.getElementById('ivCareer').value=careers[0].id;
+  mountInterviewQs();
+}
+init();
+</script>
 </body>
 </html>
